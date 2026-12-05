@@ -58,7 +58,7 @@ html.rv-on [data-rv]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.
 <template data-if="{{svSwNotice}}"><p role="note" lang="{{svNoticeLang}}" dir="{{svNoticeDir}}" style="margin: 0; padding: 10px clamp(16px, 5vw, 72px); background: #FEF1D9; color: #78350F; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; text-align: center">{{svNoticeText}}</p></template>
 
 <main data-pgs-root><template data-if="{{pgsOn}}"><section class="pgs" aria-label="Page state preview" style="box-sizing: border-box; width: 100%; max-width: 720px; margin: clamp(24px, 6vh, 64px) auto; padding: 0 16px; display: flex; flex-direction: column; gap: 14px; font-family: Inter, system-ui, sans-serif; color: #14161A"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #62676F">Preview · {{pgsKindLabel}}</span><div role="group" aria-label="Preview a page state" style="display: flex; flex-wrap: wrap; gap: 6px"><template data-for="{{pgsKinds}}" data-as="s"><button type="button" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid #CFCFC6; background: #FFFFFF; color: #3F444C; font-size: 12.5px; font-weight: 600; cursor: pointer">{{s.t}}</button></template><button type="button" onClick="{{pgsLeave}}" style="min-height: 32px; padding: 0 10px; border: none; background: transparent; color: #1D4ED8; font-size: 12.5px; font-weight: 600; cursor: pointer">Leave preview</button></div></div><template data-if="{{pgsLoading}}"><div role="status" aria-busy="true" aria-label="{{pgsLoadLabel}}" style="display: flex; flex-direction: column; gap: 12px"><div class="pgs-sk" style="height: 46px; width: 62%"></div><div class="pgs-sk" style="height: 130px"></div><div style="display: flex; gap: 12px"><div class="pgs-sk" style="flex: 1; height: 90px"></div><div class="pgs-sk" style="flex: 1; height: 90px"></div></div><div class="pgs-sk" style="height: 90px"></div></div></template><template data-if="{{pgsCard}}"><div role="{{pgsRole}}" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: clamp(28px, 5vw, 48px) 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #E2E2DA; text-align: center"><span aria-hidden="true" style="font-size: 44px; line-height: 1">{{pgsIcon}}</span><h2 style="margin: 0; font-family: 'EB Garamond', Garamond, Georgia, serif; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; font-weight: 600">{{pgsTitle}}</h2><p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #3F444C">{{pgsBody}}</p><div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center"><template data-if="{{pgsIsEmpty}}"><a href="{{pgsActHref}}" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; background: #14161A; color: #FFFFFF">{{pgsActT}}</a></template><template data-if="{{pgsNotEmpty}}"><button type="button" onClick="{{pgsRetry}}" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; background: #14161A; color: #FFFFFF">Try again</button><a href="status.html" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid #CFCFC6; background: #FFFFFF; color: #14161A">Service status</a></template></div><template data-if="{{pgsHasRef}}"><span style="font-size: 12.5px; color: #62676F">{{pgsRef}}</span></template></div></template></section></template><template data-if="{{pgsOffline}}"><div role="status" style="position: fixed; left: 16px; bottom: 16px; z-index: 99; box-sizing: border-box; max-width: min(460px, calc(100% - 32px)); display: flex; gap: 10px; align-items: center; padding: 10px 10px 10px 14px; border-radius: 14px; background: #14161A; color: #FFFFFF; font: 600 13.5px/1.4 Inter, system-ui, sans-serif; box-shadow: 0 16px 34px -14px rgba(20,22,26,.6)"><span aria-hidden="true">📴</span><span style="flex: 1">{{pgsOffText}}</span><button type="button" aria-label="Dismiss" onClick="{{pgsDismiss}}" style="flex: none; width: 32px; height: 32px; border: none; border-radius: 50%; background: rgba(255,255,255,.12); color: #FFFFFF; font-size: 16px; cursor: pointer">×</button></div></template>
-<section aria-labelledby="news-title" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(40px, 6vw, 80px) clamp(16px, 5vw, 72px) clamp(32px, 4.2vw, 60px); display: flex; flex-direction: column; gap: 32px">
+<section aria-labelledby="news-title" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(14px, 2.1vw, 28px) clamp(16px, 5vw, 72px) clamp(11px, 1.5vw, 21px); display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end">
 <div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: Inter, system-ui, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1D4ED8">Newsroom</span>
@@ -90,7 +90,7 @@ html.rv-on [data-rv]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.
 </section>
 
 <section aria-labelledby="latest-title" style="background: #FFFFFF; border-top: 1px solid #E2E2DA; border-bottom: 1px solid #E2E2DA">
-<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(32px, 4.2vw, 60px) clamp(16px, 5vw, 72px) clamp(32px, 4.2vw, 60px); display: flex; flex-direction: column; gap: 20px">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(11px, 1.5vw, 21px) clamp(16px, 5vw, 72px) clamp(11px, 1.5vw, 21px); display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
 <h2 id="latest-title" style="margin: 0; font-size: clamp(30px, 3vw, 40px); line-height: 1.1; font-weight: 600">Latest announcements</h2>
 </div>
@@ -107,7 +107,7 @@ html.rv-on [data-rv]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.
 </section>
 
 <section id="podcast" aria-labelledby="podcast-title" style="background: #0A1430; color: #EEF2FB">
-<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(32px, 4.2vw, 60px) clamp(16px, 5vw, 72px) clamp(32px, 4.2vw, 60px); display: flex; flex-wrap: wrap; gap: 40px 56px">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(11px, 1.5vw, 21px) clamp(16px, 5vw, 72px) clamp(11px, 1.5vw, 21px); display: flex; flex-wrap: wrap; gap: 40px 56px">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #7DB4FF">THE VACHUO PODCAST · SEASON 1</span>
 <h2 id="podcast-title" style="margin: 0; font-size: clamp(38px, 4.4vw, 60px); line-height: 1; font-weight: 600; text-wrap: balance">Conversations on learning in the age of AI.</h2>
@@ -139,7 +139,7 @@ html.rv-on [data-rv]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.
 </div>
 </section>
 
-<section id="experts" aria-labelledby="experts-title" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(32px, 4.2vw, 60px) clamp(16px, 5vw, 72px) clamp(32px, 4.2vw, 60px); display: flex; flex-direction: column; gap: 28px">
+<section id="experts" aria-labelledby="experts-title" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(11px, 1.5vw, 21px) clamp(16px, 5vw, 72px) clamp(11px, 1.5vw, 21px); display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px 56px; align-items: flex-end">
 <div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #1E40AF">VACHUO EXPERT SERIES</span>
@@ -161,7 +161,7 @@ html.rv-on [data-rv]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.
 </section>
 
 <section id="forum" aria-labelledby="forum-title" style="background: #DDF4F1">
-<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(32px, 4.2vw, 60px) clamp(16px, 5vw, 72px) clamp(32px, 4.2vw, 60px); display: flex; flex-wrap: wrap; gap: 32px 56px">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(11px, 1.5vw, 21px) clamp(16px, 5vw, 72px) clamp(11px, 1.5vw, 21px); display: flex; flex-wrap: wrap; gap: 32px 56px">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #115E59">VACHUO WEEKLY FORUM</span>
 <h2 id="forum-title" style="margin: 0; font-size: clamp(36px, 4vw, 54px); line-height: 1.02; font-weight: 600; color: #134E4A; text-wrap: balance">An open hour for parents, guides and educators.</h2>
@@ -191,7 +191,7 @@ html.rv-on [data-rv]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.
 </div>
 </section>
 
-<section id="fest" aria-labelledby="fest-title" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(32px, 4.2vw, 60px) clamp(16px, 5vw, 72px) clamp(32px, 4.2vw, 60px)">
+<section id="fest" aria-labelledby="fest-title" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(11px, 1.5vw, 21px) clamp(16px, 5vw, 72px) clamp(11px, 1.5vw, 21px)">
 <div style="position: relative; overflow: hidden; border-radius: 28px; background: #1D4ED8; color: #FFFFFF; padding: clamp(28px, 5vw, 56px); display: flex; flex-direction: column; gap: 32px">
 <svg aria-hidden="true" viewBox="0 0 300 300" style="position: absolute; right: -20px; top: -20px; width: 300px; height: 300px"><rect x="150" y="40" width="80" height="80" rx="16" fill="#F9A826"/><rect x="240" y="130" width="40" height="40" rx="8" fill="#0D9488"/><rect x="180" y="150" width="34" height="34" rx="7" fill="#1684E8"/></svg>
 <div style="position: relative; display: flex; flex-direction: column; gap: 14px; max-width: 760px">
@@ -229,7 +229,7 @@ html.rv-on [data-rv]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.
 </section>
 
 <section id="media-kit" aria-labelledby="kit-title" style="background: #FFFFFF; border-top: 1px solid #E2E2DA; border-bottom: 1px solid #E2E2DA">
-<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(32px, 4.2vw, 60px) clamp(16px, 5vw, 72px) clamp(32px, 4.2vw, 60px); display: flex; flex-direction: column; gap: 28px">
+<div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(11px, 1.5vw, 21px) clamp(16px, 5vw, 72px) clamp(11px, 1.5vw, 21px); display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
 <span style="font-family: Inter, system-ui, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1D4ED8">Media kit</span>
 <h2 id="kit-title" style="margin: 0; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.05; font-weight: 600">Logos, colours, type and the facts.</h2>
@@ -258,7 +258,7 @@ html.rv-on [data-rv]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.
 </div>
 </section>
 
-<section aria-labelledby="follow-title" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(32px, 4.2vw, 60px) clamp(16px, 5vw, 72px) clamp(32px, 4.2vw, 60px); display: flex; flex-direction: column; gap: 22px">
+<section aria-labelledby="follow-title" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: clamp(11px, 1.5vw, 21px) clamp(16px, 5vw, 72px) clamp(11px, 1.5vw, 21px); display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px">
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 10px; max-width: 760px">
 <span style="font-family: Inter, system-ui, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1D4ED8">Follow Vachuo</span>

@@ -442,8 +442,8 @@ class Component extends DCLogic {
   coSeed() {
     return [
       { id: 'VCH-2026-000126', date: '2026-11-10', what: 'Guide sessions · 2 extra for Johari', by: 'M-Pesa · 0712 ••• 678', ref: 'TK10QW8E5R', cur: 'KES', amt: 900, status: 'paid' },
-      { id: 'VCH-2026-000118', date: '2026-10-19', what: 'Family plan · monthly · 3 learners', by: 'M-Pesa · 0712 ••• 678', ref: 'TJ93KQ2M7A', cur: 'KES', amt: 1500, status: 'paid' },
-      { id: 'VCH-2026-000097', date: '2026-09-19', what: 'Family plan · monthly · 3 learners', by: 'M-Pesa · 0712 ••• 678', ref: 'TI84PL1X2C', cur: 'KES', amt: 1500, status: 'paid' },
+      { id: 'VCH-2026-000118', date: '2026-10-19', what: 'Family plan · monthly · 2 learners', by: 'M-Pesa · 0712 ••• 678', ref: 'TJ93KQ2M7A', cur: 'KES', amt: 1500, status: 'paid' },
+      { id: 'VCH-2026-000097', date: '2026-09-19', what: 'Family plan · monthly · 2 learners', by: 'M-Pesa · 0712 ••• 678', ref: 'TI84PL1X2C', cur: 'KES', amt: 1500, status: 'paid' },
       { id: 'VCH-2026-000071', date: '2026-08-30', what: 'Guide session pack (2 extra)', by: 'Visa •••• 4242', ref: 'ch_demo_71', cur: 'KES', amt: 900, status: 'refunded', refunded: 900 }
     ];
   }
@@ -456,12 +456,12 @@ class Component extends DCLogic {
   }
   coCalc() {
     const st = this.state, r = this.coRate(), y = st.coPeriod === 'yearly', L = st.coLearners;
-    const P = { family: ['Family', 'The full loop for up to 4 learners.', r.family, 4], plus: ['Family Plus', 'Family plus a named human guide.', r.plus, 4], micro: ['Microschool', 'For pods and microschools, 5 or more.', r.micro, 0] };
+    const P = { family: ['Family', 'The full loop for up to 2 learners.', r.family, 2], plus: ['Family Plus', 'Family plus a named human guide.', r.plus, 2], micro: ['Microschool', 'For pods and microschools, 5 or more.', r.micro, 0] };
     const p = P[st.coPlan] || P.family, mult = y ? 10 : 1, lines = [];
     let base;
     if (st.coPlan === 'micro') { base = r.micro * L * mult; lines.push({ t: L + ' learners × ' + r.f(r.micro) + (y ? ' × 10 months' : ''), a: r.f(base) }); }
-    else { base = p[2] * mult; lines.push({ t: p[0] + ' plan' + (y ? ' · 12 months for 10' : ''), a: r.f(base) }); const ex = Math.max(0, L - 4); if (ex) lines.push({ t: ex + ' extra learner' + (ex > 1 ? 's' : '') + ' × ' + r.f(r.extra * mult), a: r.f(r.extra * mult * ex) }); }
-    const total = base + (st.coPlan === 'micro' ? 0 : Math.max(0, L - 4) * r.extra * mult);
+    else { base = p[2] * mult; lines.push({ t: p[0] + ' plan' + (y ? ' · 12 months for 10' : ''), a: r.f(base) }); const ex = Math.max(0, L - 2); if (ex) lines.push({ t: ex + ' extra learner' + (ex > 1 ? 's' : '') + ' × ' + r.f(r.extra * mult), a: r.f(r.extra * mult * ex) }); }
+    const total = base + (st.coPlan === 'micro' ? 0 : Math.max(0, L - 2) * r.extra * mult);
     const kes = st.coRegion === 'KES';
     const tax = kes ? Math.round(total * 16 / 116) : 0;
     return { name: p[0], plans: P, lines, total, tax, taxLabel: kes ? 'Includes VAT at 16%' : 'Sales tax', taxText: kes ? r.f(tax) : 'Added where your state requires it', f: r.f, yearly: y };
@@ -579,7 +579,7 @@ class Component extends DCLogic {
       coMonthlyOn: c.yearly ? 'false' : 'true', coYearlyOn: c.yearly ? 'true' : 'false', coMonthly: () => this.setState({ coPeriod: 'monthly' }), coYearly: () => this.setState({ coPeriod: 'yearly' }),
       coLearners: st.coLearners, coLess: () => this.setState({ coLearners: Math.max(st.coPlan === 'micro' ? 5 : 1, st.coLearners - 1) }), coMore: () => this.setState({ coLearners: Math.min(st.coPlan === 'micro' ? 60 : 8, st.coLearners + 1) }),
       coLessOff: st.coLearners <= (st.coPlan === 'micro' ? 5 : 1), coMoreOff: st.coLearners >= (st.coPlan === 'micro' ? 60 : 8),
-      coLearnersNote: st.coPlan === 'micro' ? 'Minimum 5' : (st.coLearners > 4 ? (st.coLearners - 4) + ' extra at ' + f(r.extra) + ' each' : 'Up to 4 included'),
+      coLearnersNote: st.coPlan === 'micro' ? 'Minimum 5' : (st.coLearners > 2 ? (st.coLearners - 2) + ' extra at ' + f(r.extra) + ' each' : 'Up to 2 included'),
       coToPay: () => this.setState({ coStep: 'pay' }),
       coMethods: (kes ? [['mpesa', 'M-Pesa'], ['card', 'Card']] : [['card', 'Card']]).map(([k, t]) => ({ t, on: method === k ? 'true' : 'false', pick: () => this.setState({ coMethod: k }) })),
       coIsMpesa: method === 'mpesa', coIsCard: method === 'card',

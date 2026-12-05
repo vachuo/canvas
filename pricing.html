@@ -122,7 +122,7 @@ html.rv-on [data-rv]:not([data-shown]){opacity:0;transform:translateY(28px)}
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <span style="font-family: Inter, system-ui, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #115E59">Estimate your cost</span>
 <h2 id="calc-title" style="margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; font-weight: 600; text-wrap: balance">How many learners are in your home or microschool?</h2>
-<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #3F444C">Family plans cover up to four learners. Each extra learner adds a small fee, so siblings never cost the price of a new subscription.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #3F444C">Family plans cover up to two learners. Each extra learner adds a small fee, so siblings never cost the price of a new subscription.</p>
 <img src="assets/img/2aa4c92439122fbbb3d3f75cd70a35fc.webp" alt="A parent reviews papers while her son learns with headphones at the kitchen table" style="display: block; width: 100%; max-width: 520px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px">
 </div>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding: clamp(20px, 3vw, 32px); border-radius: 22px; background: #F4F4EF; font-family: Inter, system-ui, sans-serif">
@@ -434,7 +434,7 @@ class Component extends DCLogic {
       Object.assign({}, light, { hid: 'p-explore', name: 'Explore', for: 'Try Vachuo with one learner.', price: r.f(0), unit: 'forever', note: 'No card needed', cta: 'Start free', href: 'sign-in.html', popular: false,
         features: ['One learner', 'Socrates’ Ask mode, free and unlimited', 'Learning map for maths and reading', 'Weekly summary for parents', 'Portfolio, basic'] }),
       Object.assign({}, dark, { hid: 'p-family', name: 'Family', for: 'The full closed loop for your home school.', price: r.f(per(r.family)), unit: '/ month', note: billed(r.family), cta: 'Start 14-day trial', href: 'checkout.html', popular: true,
-        features: ['Up to 4 learners, ' + r.f(r.extra) + ' per extra learner', 'Every tutor mode across K→16 subjects', 'Diagnose, remediate and reassess loop', 'Parent Copilot with weekly briefing', 'Connects with verified hosts', 'Portfolio with verifiable badges'] }),
+        features: ['Up to 2 learners, ' + r.f(r.extra) + ' per extra learner', 'Every tutor mode across K→16 subjects', 'Diagnose, remediate and reassess loop', 'Parent Copilot with weekly briefing', 'Connects with verified hosts', 'Portfolio with verifiable badges'] }),
       Object.assign({}, light, { hid: 'p-plus', name: 'Family Plus', for: 'Add a named human guide.', price: r.f(per(r.plus)), unit: '/ month', note: billed(r.plus), cta: 'Start 14-day trial', href: 'checkout.html', popular: false,
         features: ['Everything in Family', 'A named guide, 2 sessions a month', 'Quarterly progress review', 'Transcript and portfolio support', 'Priority mentor matching', 'Priority support'] }),
       Object.assign({}, light, { hid: 'p-micro', name: 'Microschool', for: 'For tutors, pods and microschools.', price: r.f(per(r.micro)), unit: '/ learner / month', note: 'Minimum 5 learners · ' + (yearly ? 'billed yearly' : 'billed monthly'), cta: 'Start a pilot', href: 'checkout.html', popular: false,
@@ -443,20 +443,20 @@ class Component extends DCLogic {
         features: ['SSO, OneRoster and LTI integration', 'Teacher-to-guide transition support', 'System dashboards and outcome reports', 'Data residency, DPA and DPIA support', 'Implementation, training and SLA'] })
     ];
     const L = this.state.learners;
-    const extra = Math.max(0, L - 4);
+    const extra = Math.max(0, L - 2);
     const famM = r.family + extra * r.extra;
     const plusM = r.plus + extra * r.extra;
     const microM = Math.max(5, L) * r.micro;
     const rec = L >= 5 ? 'micro' : 'family';
     const est = (m) => (yearly ? r.f(m * 10) + ' / year' : r.f(m) + ' / month');
     const estimates = [
-      { name: 'Family', detail: L <= 4 ? 'Covers all ' + L + (L === 1 ? ' learner' : ' learners') : '4 learners + ' + extra + ' extra', total: est(famM), border: rec === 'family' ? '2px solid #1D4ED8' : '1px solid #E2E2DA' },
+      { name: 'Family', detail: L <= 2 ? (L === 1 ? 'Covers 1 learner' : 'Covers both learners') : '2 learners + ' + extra + ' extra', total: est(famM), border: rec === 'family' ? '2px solid #1D4ED8' : '1px solid #E2E2DA' },
       { name: 'Family Plus', detail: 'Adds a named guide', total: est(plusM), border: '1px solid #E2E2DA' },
       { name: 'Microschool', detail: L < 5 ? 'Billed for the 5-learner minimum' : L + ' learners', total: est(microM), border: rec === 'micro' ? '2px solid #1D4ED8' : '1px solid #E2E2DA' }
     ];
     const Y = '✓', N = '—';
     const allRows = [
-      ['Learning', 'Learners included', '1', 'Up to 4', 'Up to 4', 'Per learner', 'Per learner'],
+      ['Learning', 'Learners included', '1', 'Up to 2', 'Up to 2', 'Per learner', 'Per learner'],
       ['Learning', 'Talking with Socrates (Ask mode)', 'Free, unlimited', 'Free, unlimited', 'Free, unlimited', 'Free, unlimited', 'Free, unlimited'],
       ['Learning', 'Teach, Debate and the other tutor modes', '20 sessions / month', 'Unlimited', 'Unlimited', 'Unlimited', 'Unlimited'],
       ['Learning', 'Subjects and grades', 'Maths, reading', 'All K–12 core', 'All K–12 core', 'All K–12 core', 'All, mapped to your standards'],

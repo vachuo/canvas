@@ -95,7 +95,7 @@ html,body{margin:0;background:#F4F4EF}
 <template data-if="{{typing}}"><div class="mb-b mb-in-b" aria-label="Socrates is typing">…</div></template>
 </div>
 <div style="position: sticky; bottom: -20px; margin: 0 -16px -20px; padding: 10px 16px 14px; background: #F4F4EF; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #E2E2DA">
-<template data-if="{{mbOff}}"><p style="margin: 0; font-size: 13px; color: #3F444C">Socrates needs a connection. You can still text your answer to the daily SMS, or dial *826#.</p></template>
+<template data-if="{{mbOff}}"><p style="margin: 0; font-size: 13px; color: #3F444C">Socrates needs a connection. Downloaded lessons still work offline.</p></template>
 <div style="display: flex; gap: 6px; overflow-x: auto"><template data-for="{{quick}}" data-as="q"><button type="button" class="mb-chip" onClick="{{q.go}}" disabled="{{mbOff}}">{{q.t}}</button></template></div>
 <form onSubmit="{{send}}" style="display: flex; gap: 8px"><input class="mb-in" aria-label="Message Socrates" placeholder="{{inPh}}" value="{{draft}}" onChange="{{setDraft}}" disabled="{{mbOff}}"><button type="button" aria-label="Talk instead" onClick="{{mic}}" disabled="{{mbOff}}" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #CFCFC6; background: #FFFFFF; font-size: 17px; cursor: pointer">🎤</button><button type="submit" aria-label="Send" disabled="{{mbOff}}" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: none; background: #1D4ED8; color: #FFFFFF; font-size: 16px; cursor: pointer">➤</button></form>
 </div>

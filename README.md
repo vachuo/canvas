@@ -78,7 +78,7 @@ question is sent. On the design canvas the panel shows saved example results ins
 | Website | Terms of use | `terms.html` |
 | Website | Help centre | `help.html` |
 | Website | Service status | `status.html` |
-| Website | Vachuo on any phone (offline, WhatsApp, SMS, USSD) | `any-phone.html` |
+| Website | Vachuo with little data (offline and WhatsApp) | `any-phone.html` |
 | Website | Privacy policy | `privacy.html` |
 | Parent | Approvals (rules by age, decision record) | `parent-approvals.html` |
 | Parent | Money (plan, earnings held, spending limits) | `parent-money.html` |

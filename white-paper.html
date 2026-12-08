@@ -97,7 +97,7 @@
 <section aria-label="Abstract" style="background: #FFFFFF; border: 1px solid #E2E2DA; border-radius: 20px; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px">
 <span style="font-family: Inter, system-ui, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1D4ED8">Abstract</span>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #23272E; text-wrap: pretty">Every child deserves a tutor who knows them: what they understand, what they misunderstand, what they care about and what they are ready for next. For most of history that was a privilege of princes. For the first time, the technology exists to approach it for everyone. But a tutor alone is not an education, and a perfectly efficient tutor could become the most total school ever built.</p>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #23272E; text-wrap: pretty">This paper argues for a different design. Every child is born able to learn, and much schooling teaches the opposite. We propose tools that give learning back: a loop that begins with the learner’s own question and ends in open time that is hers, and that diagnoses, plans, teaches, observes only with consent, assesses, untangles misconceptions, reassesses, updates a learner model she can see and correct, and talks it over with the family. The loop runs over three linked graphs of content, assessment and pedagogy. We then constrain it with ideas far older than software: Socrates’ insistence on questions, Aristotle’s account of habit and flourishing, Dewey’s conviction that education is experience, and Ivan Illich’s warning that schooling teaches us to confuse instruction with learning, John Taylor Gatto’s seven hidden lessons, Josef Pieper’s defence of leisure, Mortimer Adler’s three columns of teaching, Matthew Crawford on the dignity of the hands, Peter Gray on play, and Jacques Rancière’s challenge to every teacher who explains. The result is Vachuo. AI instructs and coaches; people and peers hold the conversation; the learner directs. Connects returns children to the world.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #23272E; text-wrap: pretty">This paper argues for a different design. Every child is born able to learn, and much schooling teaches the opposite. We propose tools that give learning back: a loop that begins with the learner’s own question, ends in open time that is hers, and keeps her family in the conversation, with a record of her learning that she can see and correct. The loop runs over three linked graphs of content, assessment and pedagogy. We then constrain it with ideas far older than software: Socrates’ insistence on questions, Aristotle’s account of habit and flourishing, Dewey’s conviction that education is experience, and Ivan Illich’s warning that schooling teaches us to confuse instruction with learning, John Taylor Gatto’s seven hidden lessons, Josef Pieper’s defence of leisure, Mortimer Adler’s three columns of teaching, Matthew Crawford on the dignity of the hands, Peter Gray on play, and Jacques Rancière’s challenge to every teacher who explains. The result is Vachuo. AI instructs and coaches; people and peers hold the conversation; the learner directs. Connects returns children to the world.</p>
 </section>
 
 <section id="primer" aria-labelledby="h-primer" style="display: flex; flex-direction: column; gap: 20px; padding-top: 20px">
@@ -204,11 +204,7 @@
 <span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #1D4ED8">13</span>
 <h2 id="h-loop" style="margin: 0; font-size: clamp(32px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.01em; font-weight: 600">The closed loop</h2>
 <p style="margin: 0; font-size: 20px; line-height: 1.65; color: #23272E; text-wrap: pretty">Everyone will soon have an AI tutor. The lasting advantage is not the tutor but the system that governs it: a closed loop that runs every time a learner engages.</p>
-<ol aria-label="The closed loop" style="list-style: none; margin: 4px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: Inter, system-ui, sans-serif">
-<template data-for="{{loop}}" data-as="s">
-<li style="display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 500; background: {{s.bg}}; color: {{s.fg}}"><span style="font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; opacity: 0.8">{{s.n}}</span>{{s.name}}</li>
-</template>
-</ol>
+<p style="margin: 0; font-size: 20px; line-height: 1.65; color: #23272E; text-wrap: pretty">In plain terms, the loop starts with what the learner wonders about and what she already understands. It chooses what comes next and shares the work between Socrates, a guide and her family, then checks what has stuck and leaves time for rest. She and her family see what the system believes about her, in plain words, and she can always say “I disagree”.</p>
 <p style="margin: 0; font-size: 20px; line-height: 1.65; color: #23272E; text-wrap: pretty">Doing this well for one child in one subject is hard. Doing it from kindergarten to grade 12, across every subject, standard, learning level and pedagogy, for millions of learners, is an enormous systems problem. We treat it as three interconnected graphs.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px">
 <div style="background: #FFFFFF; border: 1px solid #E2E2DA; border-top: 3px solid #1D4ED8; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 21px; font-weight: 600">Content graph</span><span style="font-size: 17px; line-height: 1.5; color: #3F444C">Not “Grade 5 math” but a network of concepts, each with prerequisites, objectives, standards, examples, misconceptions, difficulty levels and applications.</span></div>
@@ -571,12 +567,6 @@ class Component extends DCLogic {
       const on = this.state.current === s[0];
       return { href: '#' + s[0], label: s[1], n: String(i + 1).padStart(2, '0'), cur: on ? 'location' : 'false', color: on ? '#1D4ED8' : '#3F444C', weight: on ? 600 : 400 };
     });
-    const names = ['Wonder', 'Diagnose', 'Plan', 'Teach', 'Observe, with consent', 'Assess', 'Diagnose misconception', 'Untangle', 'Reassess', 'Update learner model', 'Talk it over with the family', 'Repeat', 'Rest'];
-    const loop = names.map((name, i) => ({
-      n: String(i + 1).padStart(2, '0'), name,
-      bg: (name === 'Talk it over with the family' || name === 'Wonder' || name === 'Rest') ? '#DDF4F1' : (name === 'Repeat' ? '#1D4ED8' : '#E4ECFD'),
-      fg: name === 'Inform parent' ? '#115E59' : (name === 'Repeat' ? '#FFFFFF' : '#1E40AF')
-    }));
     const r = [
       ['Learning, not schooling', 'Measure what a learner can do. Never seat time, rank or age-grade.'],
       ['Every inference is contestable', 'Learners see what the model believes about them and can challenge it. A challenge is evidence, not defiance.'],
@@ -604,7 +594,7 @@ class Component extends DCLogic {
       ['Rancière against guides', 'A guide who marks work is still a master. We keep marks only where a learner or a system needs them, and make the Ignorant and Open question modes real options.']
     ];
     return {
-      toc, loop, rules, risks: risks.map((x) => ({ risk: x[0], answer: x[1] })),
+      toc, rules, risks: risks.map((x) => ({ risk: x[0], answer: x[1] })),
       progress: this.state.pct + '%',
       headShadow: this.state.sh ? '0 10px 30px -18px rgba(20,22,26,0.35)' : 'none',
       showTop: this.state.top,

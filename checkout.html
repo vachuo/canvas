@@ -442,16 +442,16 @@ class Component extends DCLogic {
   coSeed() {
     return [
       { id: 'VCH-2026-000126', date: '2026-11-10', what: 'Guide sessions · 2 extra for Johari', by: 'M-Pesa · 0712 ••• 678', ref: 'TK10QW8E5R', cur: 'KES', amt: 900, status: 'paid' },
-      { id: 'VCH-2026-000118', date: '2026-10-19', what: 'Family plan · monthly · 2 learners', by: 'M-Pesa · 0712 ••• 678', ref: 'TJ93KQ2M7A', cur: 'KES', amt: 1500, status: 'paid' },
-      { id: 'VCH-2026-000097', date: '2026-09-19', what: 'Family plan · monthly · 2 learners', by: 'M-Pesa · 0712 ••• 678', ref: 'TI84PL1X2C', cur: 'KES', amt: 1500, status: 'paid' },
+      { id: 'VCH-2026-000118', date: '2026-10-19', what: 'Family plan · monthly · 2 learners', by: 'M-Pesa · 0712 ••• 678', ref: 'TJ93KQ2M7A', cur: 'KES', amt: 2925, status: 'paid' },
+      { id: 'VCH-2026-000097', date: '2026-09-19', what: 'Family plan · monthly · 2 learners', by: 'M-Pesa · 0712 ••• 678', ref: 'TI84PL1X2C', cur: 'KES', amt: 2925, status: 'paid' },
       { id: 'VCH-2026-000071', date: '2026-08-30', what: 'Guide session pack (2 extra)', by: 'Visa •••• 4242', ref: 'ch_demo_71', cur: 'KES', amt: 900, status: 'refunded', refunded: 900 }
     ];
   }
   coSave(h) { try { window.localStorage.setItem('vachuo-billing-v1', JSON.stringify(h)); } catch (e) {} }
   coToastMsg(t) { clearTimeout(this._coToastT); this.setState({ coToastText: t }); this._coToastT = setTimeout(() => this.setState({ coToastText: '' }), 2600); }
   coRate() {
-    const R = { USD: { family: 29, plus: 79, micro: 19, extra: 7, f: (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) },
-                KES: { family: 1500, plus: 4500, micro: 900, extra: 350, f: (n) => 'KES ' + Math.round(n).toLocaleString('en-US') } };
+    const R = { USD: { family: 56.55, plus: 154.05, micro: 37.05, extra: 13.65, f: (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) },
+                KES: { family: 2925, plus: 8775, micro: 1755, extra: 682.5, f: (n) => 'KES ' + n.toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) } };
     return R[this.state.coRegion] || R.KES;
   }
   coCalc() {

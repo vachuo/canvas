@@ -418,15 +418,15 @@ class Component extends DCLogic {
   renderValsPgs0() { return Object.assign(this.themeVals(), this.siteVals(), this.pageVals()); }
   pageVals() {
     const R = {
-      USD: { family: 29, plus: 79, micro: 19, extra: 7, f: (n) => '$' + n.toLocaleString('en-US') },
-      KES: { family: 1500, plus: 4500, micro: 900, extra: 350, f: (n) => 'KES ' + n.toLocaleString('en-US') },
-      EUR: { family: 27, plus: 75, micro: 18, extra: 6, f: (n) => '€' + n.toLocaleString('en-US') },
-      GBP: { family: 24, plus: 65, micro: 16, extra: 6, f: (n) => '£' + n.toLocaleString('en-US') },
-      INR: { family: 999, plus: 2999, micro: 599, extra: 249, f: (n) => '₹' + n.toLocaleString('en-IN') }
+      USD: { family: 56.55, plus: 154.05, micro: 37.05, extra: 13.65, f: (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) },
+      KES: { family: 2925, plus: 8775, micro: 1755, extra: 682.5, f: (n) => 'KES ' + n.toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) },
+      EUR: { family: 52.65, plus: 146.25, micro: 35.1, extra: 11.7, f: (n) => '€' + n.toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) },
+      GBP: { family: 46.8, plus: 126.75, micro: 31.2, extra: 11.7, f: (n) => '£' + n.toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) },
+      INR: { family: 1948.05, plus: 5848.05, micro: 1168.05, extra: 485.55, f: (n) => '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }) }
     };
     const r = R[this.state.region] || R.USD;
     const yearly = this.state.yearly;
-    const per = (m) => (yearly ? Math.round((m * 10) / 12) : m);
+    const per = (m) => (yearly ? Math.round((m * 10 * 100) / 12) / 100 : m);
     const billed = (m) => (yearly ? 'Billed ' + r.f(m * 10) + ' a year' : 'Billed monthly, cancel any time');
     const light = { bg: '#FFFFFF', fg: '#14161A', sub: '#62676F', border: '1px solid #E2E2DA', ctaBg: '#14161A', ctaFg: '#FFFFFF', rule: '#ECECE6', tick: '#0F766E' };
     const dark = { bg: '#1D4ED8', fg: '#FFFFFF', sub: '#DCE6FD', border: '1px solid #1D4ED8', ctaBg: '#FFFFFF', ctaFg: '#1E40AF', rule: '#4A73E0', tick: '#F9A826' };
